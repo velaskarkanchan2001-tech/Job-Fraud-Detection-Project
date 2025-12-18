@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Fraud Detector</title>
+</head>
+<body>
+
+<h2>Job Fraud Message Checker</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <textarea name="message" rows="10" cols="60"
+        placeholder="Paste HR / Job message here"></textarea><br><br>
+
+    <button type="submit">Check Message</button>
+</form>
+
+{% if result %}
+    <h3>Result: {{ result }}</h3>
+
+    {% if reasons %}
+        <h4>Why this message is flagged:</h4>
+        <ul>
+            {% for r in reasons %}
+                <li>{{ r }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endif %}
+
+</body>
+</html>
